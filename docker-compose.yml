@@ -1,0 +1,18 @@
+# Local MySQL database for the "mysql" profile of the backend.
+# Start it with: docker compose up -d
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: progescode-mysql
+    environment:
+      MYSQL_DATABASE: progescode
+      MYSQL_USER: progescode
+      MYSQL_PASSWORD: progescode
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:

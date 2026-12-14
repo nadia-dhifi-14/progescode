@@ -1,0 +1,71 @@
+/* Global design tokens and reusable classes (buttons, cards, tables, forms). */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bg: #f5f7fb;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.45;
+}
+
+.muted { color: var(--muted); }
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.table-card { padding: 0; overflow-x: auto; }
+
+.table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.table th, .table td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: #fafbfc; }
+.table tbody tr:last-child td { border-bottom: none; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 8px 14px; border-radius: 8px; border: 1px solid transparent;
+  font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap;
+  background: none;
+}
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-ghost { border-color: var(--line); color: var(--text); padding: 6px 10px; font-weight: 500; }
+.btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+.btn-danger { border-color: #f3c4c0; color: #b42318; padding: 6px 10px; font-weight: 500; }
+.btn-danger:hover { background: #fdecec; }
+
+label { display: flex; flex-direction: column; gap: 5px; font-size: 0.88rem; font-weight: 600; }
+
+input, select, textarea {
+  font: inherit; font-weight: 400;
+  padding: 9px 11px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid #bfd3fb; border-color: var(--primary); }
+input.ng-invalid.ng-touched, select.ng-invalid.ng-touched { border-color: #e5484d; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-grid .full { grid-column: 1 / -1; }
+.form-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+.alert { background: #fdecec; color: #b42318; padding: 10px 14px; border-radius: 8px; margin: 0 0 12px; }
+
+code { font-size: 0.85rem; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; }
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,27 @@
+# Default profile: in-memory H2 database, ready to run without any installation.
+spring:
+  application:
+    name: progescode
+  datasource:
+    url: jdbc:h2:mem:progescode;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    # Base64-encoded HMAC key (256 bits minimum). Override in production with the JWT_SECRET variable.
+    secret: ${JWT_SECRET:cHJvZ2VzY29kZS1kZW1vLXNlY3JldC1rZXktY2hhbmdlLW1lLWluLXByb2R1Y3Rpb24tMjAyNA==}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:480}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+  seed-demo-data: ${SEED_DEMO_DATA:true}
